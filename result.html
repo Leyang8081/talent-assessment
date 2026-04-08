@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="青少年天赋测评结果 - 发现你的独特天赋">
+    <meta name="theme-color" content="#4A90E2">
+    <title>测评结果 - 天赋测评</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="page">
+        <!-- 结果头部 -->
+        <div class="result-header">
+            <p class="result-title">恭喜你完成了测评！</p>
+            <div class="holland-code" id="holland-code">IAS</div>
+            <p class="code-description" id="code-description">
+                你的Holland职业兴趣代码解读
+            </p>
+        </div>
+
+        <div style="padding-bottom: 100px;">
+            <!-- 雷达图 -->
+            <div class="radar-section">
+                <h3 class="section-title" style="margin-bottom: 16px;">📊 你的六维雷达图</h3>
+                <canvas id="radar-canvas" class="radar-chart"></canvas>
+            </div>
+
+            <!-- 维度详解 -->
+            <div class="container">
+                <div class="section-card">
+                    <h3 class="section-title">🎯 维度详解</h3>
+                    <div id="dimension-descriptions">
+                        <!-- 维度描述将通过JS动态渲染 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 推荐职业 -->
+            <div class="container">
+                <div class="section-card">
+                    <h3 class="section-title">💼 推荐职业方向</h3>
+                    <div id="careers-list">
+                        <!-- 职业列表将通过JS动态渲染 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 推荐专业 -->
+            <div class="container">
+                <div class="section-card">
+                    <h3 class="section-title">🎓 推荐专业方向</h3>
+                    <p style="font-size: 13px; color: #666; margin-bottom: 16px;">
+                        以下是根据你的兴趣类型推荐的专业，可作为选科/选专业的参考
+                    </p>
+                    <div id="majors-list" class="majors-container">
+                        <!-- 专业标签将通过JS动态渲染 -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 测评信息 -->
+            <div class="container">
+                <div class="section-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <p style="font-size: 13px; color: #999; margin-bottom: 4px;">测评时间</p>
+                            <p style="font-size: 14px; color: #333;" id="result-date">-</p>
+                        </div>
+                        <div style="text-align: right;">
+                            <p style="font-size: 13px; color: #999; margin-bottom: 4px;">测评类型</p>
+                            <p style="font-size: 14px; color: #333;">天赋兴趣测评</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 使用提示 -->
+            <div class="container">
+                <div class="section-card" style="background: #E8F4FD; border: 1px solid #4A90E2;">
+                    <h3 style="font-size: 14px; font-weight: 600; color: #4A90E2; margin-bottom: 12px;">
+                        💡 温馨提示
+                    </h3>
+                    <p style="font-size: 13px; color: #666; line-height: 1.8;">
+                        测评结果仅供参考，不代表你只能从事某类工作。
+                        人的兴趣是多元化的，不同职业组合会带给你不同的体验。
+                        建议你结合自己的学科优势、性格特点和家庭情况，
+                        综合考虑未来的发展方向。
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部操作栏 -->
+        <div class="result-actions">
+            <button class="action-btn share" id="share-btn">
+                📤 分享结果
+            </button>
+            <button class="action-btn home" id="home-btn">
+                🏠 返回首页
+            </button>
+        </div>
+    </div>
+
+    <script src="js/questions.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/radar.js"></script>
+    <script src="js/result.js"></script>
+    <script>
+        // 初始化结果页面
+        document.addEventListener('DOMContentLoaded', function() {
+            initResult();
+        });
+    </script>
+</body>
+</html>

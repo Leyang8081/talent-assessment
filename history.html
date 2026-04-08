@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="青少年天赋测评 - 历史记录">
+    <meta name="theme-color" content="#4A90E2">
+    <title>历史记录 - 天赋测评</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="page">
+        <!-- 头部 -->
+        <div class="history-header">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div class="history-title">
+                    📋 历史记录
+                    <span class="history-count-badge" id="history-count">0</span>
+                </div>
+                <a href="index.html" style="color: #666; font-size: 14px;">← 返回</a>
+            </div>
+        </div>
+
+        <!-- 历史列表 -->
+        <div class="history-list" id="history-list">
+            <!-- 历史记录将通过JS动态渲染 -->
+        </div>
+
+        <!-- 空状态 -->
+        <div class="empty-history" id="empty-history" style="display: none;">
+            <div class="empty-icon">📭</div>
+            <h3 class="empty-title">暂无测评记录</h3>
+            <p class="empty-text">完成测评后，你的记录会显示在这里</p>
+            <a href="assessment.html" class="btn-primary" style="max-width: 200px;">
+                🚀 立即测评
+            </a>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script>
+        // 维度名称映射
+        const dimensionNames = {
+            'I': '研究型',
+            'A': '艺术型',
+            'S': '社会型',
+            'E': '企业型',
+            'C': '常规型',
+            'R': '实践型'
+        };
+
+        // 初始化历史页面
+        document.addEventListener('DOMContentLoaded', function() {
+            renderHistory();
+        });
+
+        // 渲染历史记录
+        function renderHistory() {
+            const history = getHistory();
+            const listContainer = document.getElementById('history-list');
+            const emptyState = document.getElementById('empty-history');
+            const countBadge = document.getElementById('history-count');
+
+            countBadge.textContent = history.length;
+
+            if (history.length === 0) {
+                listContainer.style.display = 'none';
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            listContainer.style.display = 'block';
+            emptyState.style.display = 'none';
+
+            let html = '';
+
+            history.forEach(record => {
+                const dimensions = record.types.map(t => dimensionNames[t]).join('、');
+                
+                html += `
+                    <div class="history-item" onclick="viewRecord('${record.id}')">
+                        <div class="history-code">${record.hollandCode}</div>
+                        <div class="history-info">
+                            <p class="history-date">${record.dateStr}</p>
+                            <p class="history-types">${dimensions}</p>
+                            <p class="history-dimensions">${getDimensionScores(record.scores)}</p>
+                        </div>
+                        <div class="history-actions">
+                            <button class="delete-btn" onclick="event.stopPropagation(); deleteRecordConfirm('${record.id}')" title="删除记录">
+                                🗑️
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            listContainer.innerHTML = html;
+        }
+
+        // 获取维度分数描述
+        function getDimensionScores(scores) {
+            return scores
+                .sort((a, b) => b.score - a.score)
+                .slice(0, 3)
+                .map(s => `${s.type}:${s.score}分`)
+                .join(' / ');
+        }
+
+        // 查看记录详情
+        function viewRecord(id) {
+            window.location.href = 'result.html?id=' + id;
+        }
+
+        // 删除记录确认
+        function deleteRecordConfirm(id) {
+            if (confirm('确定要删除这条测评记录吗？删除后无法恢复。')) {
+                if (deleteRecord(id)) {
+                    showToast('记录已删除');
+                    renderHistory();
+                } else {
+                    showToast('删除失败，请重试');
+                }
+            }
+        }
+
+        // 显示提示
+        function showToast(message) {
+            const existingToast = document.querySelector('.toast');
+            if (existingToast) {
+                existingToast.remove();
+            }
+
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 2500);
+        }
+    </script>
+</body>
+</html>

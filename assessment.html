@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="青少年天赋测评 - 开始你的天赋探索之旅">
+    <meta name="theme-color" content="#4A90E2">
+    <title>开始测评 - 天赋测评</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="page">
+        <!-- 测评头部 -->
+        <div class="assessment-header">
+            <div class="container">
+                <div class="progress-wrapper">
+                    <div class="progress-info">
+                        <span>测评进度</span>
+                        <span id="progress-text">0/60</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-bar" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <a href="index.html" style="color: #666; font-size: 14px;">← 返回</a>
+                    <span id="page-indicator" style="font-size: 13px; color: #999;">1/12</span>
+                    <button id="save-btn" style="background: none; color: #4A90E2; font-size: 13px;">💾 保存</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 题目容器 -->
+        <div class="main-content">
+            <div class="container" id="questions-container">
+                <!-- 题目将通过JS动态渲染 -->
+                <div style="text-align: center; padding: 40px; color: #999;">
+                    正在加载题目...
+                </div>
+            </div>
+        </div>
+
+        <!-- 导航按钮 -->
+        <div class="navigation-buttons">
+            <button class="nav-btn prev" id="prev-btn">← 上一页</button>
+            <button class="nav-btn next" id="next-btn">下一页 →</button>
+            <button class="nav-btn submit" id="submit-btn" style="display: none;">提交测评</button>
+        </div>
+    </div>
+
+    <script src="js/questions.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/assessment.js"></script>
+    <script>
+        // 初始化测评
+        document.addEventListener('DOMContentLoaded', function() {
+            initAssessment();
+            
+            // 更新导航按钮显示
+            updateNavButtons();
+        });
+
+        // 更新导航按钮
+        function updateNavButtons() {
+            const currentPage = AssessmentState.currentPage;
+            const totalPages = AssessmentState.totalPages;
+            
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const submitBtn = document.getElementById('submit-btn');
+            
+            // 上一页按钮
+            prevBtn.disabled = currentPage === 1;
+            prevBtn.style.visibility = currentPage === 1 ? 'hidden' : 'visible';
+            
+            // 下一页和提交按钮
+            if (currentPage >= totalPages) {
+                nextBtn.style.display = 'none';
+                submitBtn.style.display = 'block';
+            } else {
+                nextBtn.style.display = 'block';
+                submitBtn.style.display = 'none';
+            }
+        }
+
+        // 扩展AssessmentState
+        Object.defineProperty(AssessmentState, 'currentPage', {
+            set: function(val) {
+                this._currentPage = val;
+                updateNavButtons();
+            },
+            get: function() {
+                return this._currentPage || 1;
+            }
+        });
+    </script>
+</body>
+</html>

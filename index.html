@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="青少年天赋测评 - 基于Holland职业兴趣理论，发现你的独特天赋与兴趣方向">
+    <meta name="theme-color" content="#4A90E2">
+    <title>天赋测评 - 发现你的独特天赋</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="page">
+        <!-- 首页横幅 -->
+        <div class="home-hero">
+            <div class="hero-icon">🎯</div>
+            <h1 class="hero-title">天赋测评</h1>
+            <p class="hero-subtitle">基于科学理论，发现你的独特天赋</p>
+            <span class="hero-age-badge">适合10-20岁青少年</span>
+        </div>
+
+        <div class="main-content">
+            <!-- 项目介绍 -->
+            <div class="intro-section">
+                <h2 class="section-title">关于天赋测评</h2>
+                <p style="font-size: 14px; color: #666; line-height: 1.8; margin-bottom: 16px;">
+                    天赋测评是基于美国职业心理学家霍兰德(John Holland)的职业兴趣理论开发的科学测评工具。
+                    通过60道趣味题目，帮助你发现自己在研究、艺术、社会、企业、常规、实践六个维度上的天赋倾向，
+                    为未来的学习和职业规划提供参考。
+                </p>
+                
+                <h3 style="font-size: 14px; font-weight: 600; margin-bottom: 12px; color: #333;">
+                    🔬 六大测评维度
+                </h3>
+                <div class="dimension-preview">
+                    <span class="dimension-tag I">I 研究型</span>
+                    <span class="dimension-tag A">A 艺术型</span>
+                    <span class="dimension-tag S">S 社会型</span>
+                    <span class="dimension-tag E">E 企业型</span>
+                    <span class="dimension-tag C">C 常规型</span>
+                    <span class="dimension-tag R">R 实践型</span>
+                </div>
+            </div>
+
+            <!-- 功能特点 -->
+            <div class="intro-section">
+                <h2 class="section-title">测评特色</h2>
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <div class="feature-icon">⏱️</div>
+                        <span class="feature-text">约10分钟完成</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">📱</div>
+                        <span class="feature-text">手机端友好</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">💾</div>
+                        <span class="feature-text">随时保存进度</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">📊</div>
+                        <span class="feature-text">雷达图可视化</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">💼</div>
+                        <span class="feature-text">职业方向推荐</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🎓</div>
+                        <span class="feature-text">专业选择参考</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">📝</div>
+                        <span class="feature-text">完整历史记录</span>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🔒</div>
+                        <span class="feature-text">完全免费使用</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 操作按钮 -->
+            <div class="action-buttons">
+                <a href="assessment.html" class="btn-primary">
+                    🚀 开始测评
+                </a>
+                <a href="history.html" class="btn-secondary">
+                    📋 查看历史记录
+                </a>
+            </div>
+
+            <!-- 历史记录提示 -->
+            <p class="history-hint" id="history-hint">
+                你还没有测评记录，这是你的第一次探索！
+            </p>
+        </div>
+
+        <!-- 底部版权 -->
+        <footer style="text-align: center; padding: 20px; color: #999; font-size: 12px;">
+            <p>天赋测评 · 帮助你发现更好的自己</p>
+            <p style="margin-top: 4px;">基于Holland职业兴趣理论</p>
+        </footer>
+    </div>
+
+    <script src="js/questions.js"></script>
+    <script src="js/storage.js"></script>
+    <script>
+        // 初始化首页
+        document.addEventListener('DOMContentLoaded', function() {
+            const historyCount = getHistoryCount();
+            const historyHint = document.getElementById('history-hint');
+            
+            if (historyCount > 0) {
+                historyHint.innerHTML = `你已有 <span class="history-count">${historyCount}</span> 条测评记录`;
+            }
+        });
+    </script>
+</body>
+</html>
